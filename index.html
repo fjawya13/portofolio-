@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Desain Logo Interaktif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-[#090B0E] text-slate-100 min-h-screen overflow-x-hidden selection:bg-[#05C2AC] selection:text-[#090B0E]">
+
+  <!-- Particle Canvas Background -->
+  <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-white/10">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#05C2AC]/10 border border-[#05C2AC]/30 text-[#05C2AC] text-xs font-medium tracking-wider uppercase mb-2">
+          <span class="w-2 h-2 rounded-full bg-[#05C2AC] animate-pulse"></span>
+          Interactive Logo Showcase
+        </div>
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">
+          Karya <span class="text-[#05C2AC]">Desain Logo</span>
+        </h1>
+        <p class="text-slate-400 text-sm mt-1">Klik salah satu logo melayang untuk melihat filosofi, palet warna HEX, dan peruntukannya.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="filter-container" class="flex flex-wrap gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10">
+          <!-- Filters injected by JS -->
+        </div>
+        <button id="open-add-modal" class="px-4 py-2 rounded-xl bg-[#05C2AC] text-[#090B0E] font-semibold text-sm hover:bg-[#04a895] transition flex items-center gap-1.5 shadow-lg shadow-[#05C2AC]/20 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Tambah Karya
+        </button>
+      </div>
+    </header>
+
+    <!-- Floating Arena -->
+    <main class="flex-1 flex flex-col justify-center py-10">
+      <div id="floating-stage" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <!-- Cards injected by JS -->
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <span>© 2026 Interactive Logo Portfolio. Dibangun dengan HTML, Tailwind CSS &amp; Vanilla JS.</span>
+      <span class="text-slate-400">Tips: Arahkan kursor untuk efek 3D tilt &amp; klik kode warna untuk menyalin HEX.</span>
+    </footer>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md opacity-0 transition-opacity duration-300">
+    <div id="detail-modal-box" class="glass-panel relative w-full max-w-2xl rounded-2xl p-6 md:p-8 transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+      <button id="close-detail-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-300 transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="flex flex-col md:flex-row gap-6 items-start">
+        <!-- Logo Preview -->
+        <div id="modal-logo-preview" class="w-full md:w-48 h-48 rounded-2xl flex items-center justify-center p-6 shrink-0 border border-white/10 bg-[#0D1117]">
+          <!-- SVG or Image -->
+        </div>
+
+        <!-- Info -->
+        <div class="flex-1 w-full">
+          <span id="modal-category" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium uppercase tracking-wider bg-[#05C2AC]/15 text-[#05C2AC] border border-[#05C2AC]/30 mb-2"></span>
+          <h2 id="modal-title" class="text-2xl md:text-3xl font-bold text-white" style="font-family: 'Space Grotesk', sans-serif;"></h2>
+          <p id="modal-tagline" class="text-xs text-slate-400 mt-0.5 mb-4"></p>
+
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Arti &amp; Filosofi Logo</h3>
+              <p id="modal-meaning" class="text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Peruntukan / Penggunaan</h3>
+              <p id="modal-usage" class="text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Palet Warna (Klik untuk salin HEX)</h3>
+              <div id="modal-colors" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Logo Modal -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-panel relative w-full max-w-lg rounded-2xl p-6 md:p-7 max-h-[90vh] overflow-y-auto">
+      <button id="close-add-modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-300 cursor-pointer">✕</button>
+      <h2 class="text-xl font-bold mb-1" style="font-family: 'Space Grotesk', sans-serif;">Tambah Karya Logo</h2>
+      <p class="text-xs text-slate-400 mb-5">Tambahkan logo dari perangkat lokal Anda (langsung tampil di galeri sesi ini).</p>
+
+      <form id="add-logo-form" class="space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Nama Brand / Logo *</label>
+          <input type="text" id="input-title" required placeholder="Contoh: Studio Kreatif X" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#05C2AC]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Kategori *</label>
+            <select id="input-category" class="w-full px-3 py-2 rounded-lg bg-[#12161d] border border-white/10 text-white focus:outline-none focus:border-[#05C2AC]">
+              <option value="Band & Musik">Band & Musik</option>
+              <option value="Kuliner & F&B">Kuliner & F&B</option>
+              <option value="Tech & Digital">Tech & Digital</option>
+              <option value="Tipografi">Tipografi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Upload File Logo (PNG/SVG/JPG)</label>
+            <input type="file" id="input-file" accept="image/*" class="w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#05C2AC]/20 file:text-[#05C2AC] hover:file:bg-[#05C2AC]/30 cursor-pointer" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Arti &amp; Filosofi *</label>
+          <textarea id="input-meaning" rows="2" required placeholder="Jelaskan makna bentuk dan konsep logo..." class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#05C2AC]"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Peruntukan / Penggunaan *</label>
+          <input type="text" id="input-usage" required placeholder="Contoh: Merchandise, website, kemasan produk" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#05C2AC]" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Kode Warna HEX (pisahkan dengan koma) *</label>
+          <input type="text" id="input-colors" required placeholder="#05C2AC, #111827, #F59E0B" value="#05C2AC, #111827" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#05C2AC]" />
+        </div>
+        <button type="submit" class="w-full py-2.5 mt-2 rounded-xl bg-[#05C2AC] text-[#090B0E] font-semibold hover:bg-[#04a895] transition cursor-pointer">
+          Simpan ke Galeri
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[#05C2AC] text-[#090B0E] text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+    Kode warna disalin!
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.glass-panel {
+  background: rgba(17, 22, 30, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+}
+
+.logo-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: floatY var(--float-dur, 5s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  transform-style: preserve-3d;
+}
+
+.logo-card:hover {
+  animation-play-state: paused;
+  border-color: rgba(5, 194, 172, 0.55);
+  box-shadow: 0 20px 40px -15px rgba(5, 194, 172, 0.22);
+}
+
+@keyframes floatY {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.filter-btn {
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active {
+  background: #05C2AC;
+  color: #090B0E;
+  font-weight: 600;
+}
